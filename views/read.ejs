@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/stylesheet/style.css">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+  <div class="w-full h-full bg-zinc-900 p-10 text-white">
+    <a class="text-blue-500 ml-2 mb-3 block" href="/">Go Back</a>
+    <h1 class="mb-2 ml-1 text-2xl tracking-tighter">All Users</h1>
+    <div class="user mt-3 flex gap-3 flex-wrap">
+      <%if(user.length>0){ user.forEach((user)=>{ %>
+        <div class="w-56 h-72 border-2 rounded-lg border-zinc-800 bg-zinc-800">
+          <div class="mt-2 ml-3.5 w-48 h-40 bg-zinc-700 rounded-lg overflow-hidden"><img
+              class="w-full h-full object-cover" src="<%=user.Image%>" alt=""></div>
+          <h1 class="mt-2 ml-4">
+            <%= user.name %>
+          </h1>
+          <h3 class="text-zinc-500 text-sm ml-4">
+            <%= user.email %>
+          </h3>
+          <div class="navbar mt-6 ml-4">
+            <a class="text-sm" href="/edit/<%=user._id%>">Edit User</a>
+            <a class="ml-6 text-red-500" href="/delete/<%= user._id %>">delete</a>
+          </div>
+        </div>
+        <% }) %>
+          <%} else {%>
+            <h1 class="text-zinc-500">No User Yet</h1>
+            <% }%>
+
+
+
+    </div>
+
+  </div>
+</body>
+
+</html>
